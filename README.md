@@ -3,9 +3,9 @@
 Trang web bài tập tương tác chuyển thể từ thiết kế Canva **"VUI HỌC CÙNG CONY – KÌ 4"**, sẵn sàng lấy link nộp lên LMS và tự động lưu bài làm của học sinh vào **Google Sheet**.
 
 ## 1. Link chạy miễn phí cho học sinh
-- **GitHub Pages (miễn phí, HTTPS):** `https://sonnld178.github.io/vui-hoc-cung-cony-ki4/`
+- **Cloudflare Pages (link chính thức):** `https://baitaplop4.pages.dev/`
+- **GitHub Pages (dự phòng):** `https://sonnld178.github.io/vui-hoc-cung-cony-ki4/`
 - Không dùng VPS hay tên miền riêng.
-- Nếu muốn dùng tên miền miễn phí `*.pages.dev` của Cloudflare: vào **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**, chọn repo `vui-hoc-cung-cony-ki4` (nhánh `main`, thư mục gốc `/`, không cần build command).
 
 ## 2. Cách gắn Google Sheet lưu bài làm học sinh (3 phút)
 1. Tạo 1 **Google Sheet** mới trên Google Drive (chia sẻ chế độ **Bất kỳ ai có đường liên kết đều xem được** nếu muốn mọi người xem bảng điểm public).
