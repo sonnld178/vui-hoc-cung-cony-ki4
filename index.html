@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vui Học Cùng Cony – Kì 4 | Lịch Sử &amp; Địa Lý Khối 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Coiny&family=Nunito:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Starry Space Backdrop & Canva Corner Blobs -->
+  <div class="space-bg" aria-hidden="true">
+    <div class="blob blob-yellow"></div>
+    <div class="blob blob-orange"></div>
+    <div class="blob blob-pink-dots"></div>
+    <div class="blob blob-mint"></div>
+    <div class="stars-layer"></div>
+  </div>
+
+  <!-- Top HUD -->
+  <header class="hud" id="hud">
+    <div class="hud-left">
+      <span class="hud-pill hud-step" id="hud-step">Bắt đầu</span>
+      <span class="hud-pill hud-student hidden" id="hud-student"></span>
+    </div>
+    <button
+      type="button"
+      class="hud-btn-sound"
+      id="btn-sound"
+      aria-label="Bật hoặc tắt âm thanh"
+      title="Bật / tắt âm thanh"
+    >
+      <span id="sound-icon">🔊</span>
+    </button>
+  </header>
+
+  <main class="stage">
+    <!-- SCREEN 1: COVER & STUDENT INFO -->
+    <section class="screen active" id="screen-1" aria-label="Trang bìa">
+      <div class="cover-wrapper">
+        <p class="cover-top-title">CHÀO MỪNG CÁC BẠN HỌC SINH KHỐI 4</p>
+
+        <div class="cover-dome">
+          <div class="cover-deco-bulb bulb-left" aria-hidden="true">
+            <svg viewBox="0 0 64 80" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 54h20M24 62h16M27 70h10" />
+              <path d="M20 50c-7-5-11-13-11-22a23 23 0 1 1 46 0c0 9-4 17-11 22" />
+              <circle cx="32" cy="28" r="8" />
+              <path d="M32 16v4M32 36v4M20 28h4M40 28h4M23.5 19.5l2.8 2.8M37.7 33.7l2.8 2.8M40.5 19.5l-2.8 2.8M26.3 33.7l-2.8 2.8" />
+            </svg>
+          </div>
+          <div class="cover-deco-bulb bulb-right" aria-hidden="true">
+            <svg viewBox="0 0 64 80" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 54h20M24 62h16M27 70h10" />
+              <path d="M20 50c-7-5-11-13-11-22a23 23 0 1 1 46 0c0 9-4 17-11 22" />
+              <circle cx="32" cy="28" r="8" />
+              <path d="M32 16v4M32 36v4M20 28h4M40 28h4M23.5 19.5l2.8 2.8M37.7 33.7l2.8 2.8M40.5 19.5l-2.8 2.8M26.3 33.7l-2.8 2.8" />
+            </svg>
+          </div>
+
+          <h1 class="cover-main-title">VUI HỌC CÙNG CONY</h1>
+          <div class="cover-term">KÌ 4</div>
+          <p class="cover-subject">History &amp; Geography</p>
+
+          <form class="student-form" id="student-form" novalidate>
+            <div class="form-grid">
+              <label class="field">
+                <span>Họ và tên học sinh <b class="req">*</b></span>
+                <input
+                  type="text"
+                  id="input-name"
+                  name="studentName"
+                  placeholder="Ví dụ: Nguyễn Văn A"
+                  maxlength="60"
+                  autocomplete="name"
+                  required
+                />
+              </label>
+              <label class="field">
+                <span>Lớp <b class="req">*</b></span>
+                <input
+                  type="text"
+                  id="input-class"
+                  name="studentClass"
+                  placeholder="Ví dụ: 4/1"
+                  maxlength="20"
+                  required
+                />
+              </label>
+            </div>
+            <p class="form-error hidden" id="form-error"></p>
+            <button type="submit" class="btn btn-primary btn-lg">
+              Bắt đầu hành trình 🚀
+            </button>
+          </form>
+        </div>
+
+        <img src="assets/cony.png" alt="Bạn kỳ lân Cony" class="mascot cover-cony" />
+      </div>
+    </section>
+
+    <!-- SCREEN 2: WELCOME / STORY INTRO -->
+    <section class="screen" id="screen-2" aria-label="Lời chào của Cony">
+      <div class="slide-banner">HÀNH TRÌNH ĐẤT VIỆT - EM YÊU LỊCH SỬ ĐỊA LÝ</div>
+      <div class="welcome-layout">
+        <div class="speech-bubble welcome-bubble">
+          <p id="welcome-speech-text"></p>
+        </div>
+        <div class="welcome-footer">
+          <button type="button" class="btn btn-primary btn-lg" id="btn-start-quiz">
+            Cùng đi với Cony nào! ✨
+          </button>
+        </div>
+        <img src="assets/cony.png" alt="Bạn kỳ lân Cony" class="mascot side-cony" />
+      </div>
+    </section>
+
+    <!-- SCREEN 3: QUESTION 1 -->
+    <section class="screen" id="screen-3" aria-label="Câu hỏi 1">
+      <div class="slide-banner">HÀNH TRÌNH ĐẤT VIỆT - EM YÊU LỊCH SỬ ĐỊA LÝ</div>
+      <div class="quiz-card">
+        <h2 class="card-heading" id="q1-heading"></h2>
+        <p class="card-instruction" id="q1-instruction"></p>
+        <p class="card-question" id="q1-prompt"></p>
+
+        <div class="q-split">
+          <div class="options-list" id="q1-options" role="radiogroup" aria-labelledby="q1-prompt"></div>
+          <div class="q-media-box">
+            <img id="q1-image" src="assets/fansipan.jpg" alt="Đỉnh Phan-xi-păng" />
+          </div>
+        </div>
+
+        <p class="inline-warn hidden" id="q1-warn">Em hãy chọn 1 đáp án trước khi đi tiếp nhé!</p>
+        <div class="card-actions">
+          <button type="button" class="btn btn-secondary" data-back="2">← Quay lại</button>
+          <button type="button" class="btn btn-primary" id="btn-q1-next">Tiếp theo →</button>
+        </div>
+      </div>
+      <img src="assets/cony.png" alt="Cony" class="mascot corner-cony" />
+    </section>
+
+    <!-- SCREEN 4: QUESTION 2 -->
+    <section class="screen" id="screen-4" aria-label="Câu hỏi 2">
+      <div class="slide-banner">HÀNH TRÌNH ĐẤT VIỆT - EM YÊU LỊCH SỬ ĐỊA LÝ</div>
+      <div class="quiz-card">
+        <h2 class="card-heading" id="q2-heading"></h2>
+        <p class="card-instruction" id="q2-instruction"></p>
+        <p class="card-question" id="q2-prompt"></p>
+
+        <div class="q-split q-split-reverse-mobile">
+          <div class="options-list" id="q2-options" role="radiogroup" aria-labelledby="q2-prompt"></div>
+          <div class="q-media-box">
+            <img id="q2-image" src="assets/den-hung.jpg" alt="Đền Hùng" />
+          </div>
+        </div>
+
+        <p class="inline-warn hidden" id="q2-warn">Em hãy chọn 1 đáp án trước khi đi tiếp nhé!</p>
+        <div class="card-actions">
+          <button type="button" class="btn btn-secondary" data-back="3">← Quay lại</button>
+          <button type="button" class="btn btn-primary" id="btn-q2-next">Tiếp theo →</button>
+        </div>
+      </div>
+      <img src="assets/cony.png" alt="Cony" class="mascot corner-cony" />
+    </section>
+
+    <!-- SCREEN 5: QUESTION 3 (FILL IN THE BLANKS) -->
+    <section class="screen" id="screen-5" aria-label="Câu hỏi 3">
+      <div class="slide-banner">HÀNH TRÌNH ĐẤT VIỆT - EM YÊU LỊCH SỬ ĐỊA LÝ</div>
+      <div class="quiz-card">
+        <h2 class="card-heading" id="q3-heading"></h2>
+        <p class="card-instruction" id="q3-instruction"></p>
+
+        <div class="passage-box">
+          <span id="q3-before"></span>
+          <span class="blank-wrap">
+            <span class="blank-tag">(1)</span>
+            <input
+              type="text"
+              id="q3-blank-1"
+              class="blank-input"
+              placeholder="Tên địa danh (1)"
+              maxlength="60"
+              autocomplete="off"
+            />
+          </span>
+          <span id="q3-middle"></span>
+          <span class="blank-wrap">
+            <span class="blank-tag">(2)</span>
+            <input
+              type="text"
+              id="q3-blank-2"
+              class="blank-input"
+              placeholder="Tên địa danh (2)"
+              maxlength="60"
+              autocomplete="off"
+            />
+          </span>
+          <span id="q3-after"></span>
+        </div>
+
+        <div class="q3-hints">
+          <figure class="hint-card">
+            <img src="assets/ben-nha-rong.jpg" alt="Gợi ý địa danh (1)" />
+            <figcaption>Gợi ý (1)</figcaption>
+          </figure>
+          <figure class="hint-card">
+            <img src="assets/dinh-doc-lap.jpg" alt="Gợi ý địa danh (2)" />
+            <figcaption>Gợi ý (2)</figcaption>
+          </figure>
+        </div>
+
+        <p class="inline-warn hidden" id="q3-warn">Em hãy điền cả hai chỗ trống (1) và (2) trước khi nộp bài nhé!</p>
+        <div class="card-actions">
+          <button type="button" class="btn btn-secondary" data-back="4">← Quay lại</button>
+          <button type="button" class="btn btn-submit" id="btn-submit-quiz">Nộp bài cho Cony 🎉</button>
+        </div>
+      </div>
+      <img src="assets/cony.png" alt="Cony" class="mascot corner-cony" />
+    </section>
+
+    <!-- SCREEN 6: REUNION SCENE -->
+    <section class="screen" id="screen-6" aria-label="Gặp gỡ người bạn">
+      <div class="reunion-layout">
+        <div class="reunion-pair">
+          <div class="reunion-col">
+            <div class="speech-bubble reunion-bubble">
+              <p id="reunion-friend-text"></p>
+            </div>
+            <img src="assets/friend.png" alt="Người bạn vàng của Cony" class="mascot reunion-mascot" />
+          </div>
+          <div class="reunion-col">
+            <div class="speech-bubble reunion-bubble">
+              <p id="reunion-cony-text"></p>
+            </div>
+            <img src="assets/cony.png" alt="Bạn kỳ lân Cony" class="mascot reunion-mascot" />
+          </div>
+        </div>
+
+        <div class="sync-banner" id="sync-status-reunion"></div>
+
+        <div class="reunion-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="btn-to-closing">
+            Xem kết quả &amp; nhận huy hiệu 🏆
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 7: CLOSING & SCORE SUMMARY -->
+    <section class="screen" id="screen-7" aria-label="Kết quả bài làm">
+      <div class="closing-layout">
+        <div class="speech-bubble closing-bubble">
+          <p id="closing-speech-text"></p>
+        </div>
+
+        <div class="you-did-it" aria-label="You did it">
+          <span class="ydi-you">YOU</span>
+          <span class="ydi-did">DID IT!</span>
+        </div>
+
+        <div class="result-card">
+          <div class="result-header">
+            <div>
+              <p class="result-student" id="result-student-info"></p>
+              <div class="result-badge hidden" id="result-badge">
+                🏅 Danh hiệu: Chiến sĩ Sử – Địa tài ba
+              </div>
+              <div class="result-badge result-badge-encourage hidden" id="result-encourage">
+                🌟 Cố gắng thêm chút nữa để đạt danh hiệu nhé!
+              </div>
+            </div>
+            <div class="score-circle">
+              <span class="score-num" id="result-score">0/4</span>
+              <span class="score-cap">Ý đúng</span>
+            </div>
+          </div>
+
+          <div class="sync-banner" id="sync-status-final"></div>
+          <button type="button" class="btn btn-retry-sync hidden" id="btn-retry-sync">
+            Gửi lại kết quả lên bảng điểm
+          </button>
+
+          <div class="review-list" id="review-list"></div>
+
+          <div class="closing-actions">
+            <button type="button" class="btn btn-primary" id="btn-restart">
+              Làm lại bài 🔄
+            </button>
+          </div>
+        </div>
+
+        <div class="closing-mascots" aria-hidden="true">
+          <img src="assets/friend.png" alt="" class="mascot closing-friend" />
+          <img src="assets/cony.png" alt="" class="mascot closing-cony" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
