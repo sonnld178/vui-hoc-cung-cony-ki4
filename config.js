@@ -1,7 +1,7 @@
 window.QUIZ_CONFIG = {
   // Dán link Web App Google Apps Script (/exec) vào đây sau khi tạo xong,
   // hoặc truyền tạm qua URL dạng: ?sheet=https://script.google.com/macros/s/.../exec
-  SHEET_WEBAPP_URL: "",
+  SHEET_WEBAPP_URL: "https://script.google.com/macros/s/AKfycbyRKCnNzRBPbA7MH1ZdMOjlciAw5javkYGv0JOKwvbuldGtFa0aTvvBUKYV2eabzjqgsA/exec",
 
   TITLE: "VUI HỌC CÙNG CONY - KÌ 4",
   SUBTITLE: "HÀNH TRÌNH ĐẤT VIỆT – EM YÊU LỊCH SỬ & ĐỊA LÝ",
